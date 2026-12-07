@@ -2,10 +2,11 @@
 
 GoodDeeds is a full-stack social media platform that encourages kindness, charity, volunteering, environmental protection, animal welfare and community service. Users share their good deeds, follow inspiring people, like and comment on posts, and get notified when others appreciate their work.
 
-
-![Node](https://img.shields.io/badge/Node.js-18%2B-3c873a) ![Express](https://img.shields.io/badge/Express-4-black) ![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose%208-47A248) ![License](https://img.shields.io/badge/license-MIT-blue)
-
 ---
+
+<div align="center">
+  <img src="gooddeeds.png" width="100%" alt="GoodDeeds Website">
+</div>
 
 ## Features
 
