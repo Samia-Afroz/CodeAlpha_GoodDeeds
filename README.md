@@ -26,7 +26,7 @@ GoodDeeds is a full-stack social media platform that encourages kindness, charit
 
 ---
 
-## 🛠 Tech stack
+## Tech stack
 
 - **Frontend:** HTML5, CSS3, Vanilla JavaScript (no framework)
 - **Backend:** Node.js, Express.js
@@ -115,7 +115,7 @@ Open **http://localhost:5000**
 8. Open a **profile** (click a name) → follow/unfollow, open Followers / Following lists, filter their posts by category.
 9. **Edit profile** → upload an avatar, change bio and location.
 10. **Search** for a name (People tab) and a word like `tree` (Good deeds tab), try category chips.
-11. Log in as a **second user** in a private/incognito window, like + comment on the first user's post, follow them → back in the first window the 🔔 badge shows the count; open **Notifications**, click one, "Mark all as read".
+11. Log in as a **second user** in a private/incognito window, like + comment on the first user's post, follow them → back in the first window the badge shows the count; open **Notifications**, click one, "Mark all as read".
 12. **Category filters** in the left sidebar (or chips on mobile).
 13. Resize the browser (or DevTools → device toolbar) to check the **mobile layout**.
 14. Check MongoDB Compass → database `gooddeeds` → collections `users`, `posts`, `comments`, `notifications`.
