@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — GoodDeeds</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header id="public-nav"></header>
+
+  <main>
+    <section class="about-hero">
+      <div class="container">
+        <span class="eyebrow">🌿 About GoodDeeds</span>
+        <h1>Kindness is contagious.<br />Let's spread it.</h1>
+        <p>GoodDeeds is a social platform built for one purpose: to celebrate and multiply the good that ordinary people do every day.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container about-grid">
+        <div>
+          <span class="eyebrow">🎯 Our mission</span>
+          <h2 style="font-size:2.2rem;margin:1rem 0">Small acts, big changes</h2>
+          <p class="muted" style="margin-bottom:1rem">Most social media rewards outrage. We wanted a space that rewards compassion — where planting a tree, feeding a stray dog or tutoring a child gets the applause it deserves.</p>
+          <p class="muted">When people see kindness, they do more of it. Every post on GoodDeeds is a small spark that can inspire someone else to act — that is the ripple effect we are building for.</p>
+        </div>
+        <div class="photo g2">
+          <span class="placeholder">🌍</span>
+          <img src="/images/about-mission.jpg" alt="Community volunteers" onerror="this.classList.add('img-missing')" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">💚 What we value</span>
+          <h2>Our values</h2>
+        </div>
+        <div class="values">
+          <div class="value"><div class="emoji">🤝</div><h3>Community</h3><p>We grow stronger when we lift each other up.</p></div>
+          <div class="value"><div class="emoji">🌱</div><h3>Sustainability</h3><p>We protect the planet we share with future generations.</p></div>
+          <div class="value"><div class="emoji">✨</div><h3>Positivity</h3><p>We celebrate effort, not perfection.</p></div>
+          <div class="value"><div class="emoji">🛡️</div><h3>Respect</h3><p>Every person and every creature deserves dignity.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">🧭 Causes</span>
+          <h2>What you can share</h2>
+        </div>
+        <div class="features" id="about-cats"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="cta-box">
+          <img src="/images/cta-community.jpg" alt="" onerror="this.classList.add('img-missing')" />
+          <h2>Ready to make a difference?</h2>
+          <p>Every big change starts with one small act. Share yours today, inspire someone tomorrow, and together let's build a kinder world. 💚</p>
+          <a href="/register.html" class="btn btn-primary btn-lg" id="about-cta">Join GoodDeeds</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="muted small">Small Acts, Big Changes. © <span id="year"></span> GoodDeeds.</p>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/login.html">Log in</a>
+        <a href="/register.html">Sign up</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script>
+    renderPublicNav();
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('about-cats').innerHTML = CATEGORIES.map(
+      (c) => `<div class="feature"><div class="icon">${c.emoji}</div><h3>${c.name}</h3><p>${c.desc}</p></div>`
+    ).join('');
+    if (Auth.isLoggedIn()) {
+      const cta = document.getElementById('about-cta');
+      cta.href = '/feed.html';
+      cta.textContent = 'Go to my feed';
+    }
+  </script>
+</body>
+</html>

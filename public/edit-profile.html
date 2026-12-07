@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit profile — GoodDeeds</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header id="app-nav"></header>
+
+  <main class="app-main">
+    <div class="container page-narrow" style="max-width:640px">
+      <div class="card" style="padding:2rem">
+        <h1 style="font-size:1.8rem;margin-bottom:.35rem">Edit profile</h1>
+        <p class="muted" style="margin-bottom:1.75rem">Let the community know who you are and what you care about.</p>
+
+        <form id="profile-form">
+          <div class="form-error hidden" id="form-error"></div>
+
+          <div class="form-group" style="display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap">
+            <img class="avatar avatar-xl" id="avatar-preview" src="/images/default-avatar.svg" alt="Profile picture" style="width:110px;height:110px" />
+            <div>
+              <label class="btn btn-outline btn-sm" style="cursor:pointer">
+                Upload new photo
+                <input type="file" id="avatar-input" name="avatar" accept="image/*" hidden />
+              </label>
+              <button type="button" class="btn btn-ghost btn-sm" id="remove-avatar">Remove</button>
+              <p class="form-hint">JPG, PNG, GIF or WEBP. Max 5 MB.</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="name">Full name</label>
+            <input class="input" id="name" name="name" maxlength="50" required />
+          </div>
+          <div class="form-group">
+            <label>Username</label>
+            <input class="input" id="username" disabled />
+            <p class="form-hint">Usernames cannot be changed.</p>
+          </div>
+          <div class="form-group">
+            <label for="bio">Bio</label>
+            <textarea class="textarea" id="bio" name="bio" maxlength="200" placeholder="Volunteer, tree planter, book lover..."></textarea>
+            <p class="form-hint"><span id="bio-count">0</span>/200</p>
+          </div>
+          <div class="form-group">
+            <label for="location">Location</label>
+            <input class="input" id="location" name="location" maxlength="60" placeholder="Dhaka, Bangladesh" />
+          </div>
+
+          <div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.5rem">
+            <a href="#" class="btn btn-ghost" id="cancel-link">Cancel</a>
+            <button type="submit" class="btn btn-primary">Save profile</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/editProfile.js"></script>
+</body>
+</html>
